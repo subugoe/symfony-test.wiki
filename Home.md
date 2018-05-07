@@ -6,4 +6,4 @@ Welcome to the symfony-test wiki!
 
 [[images/datastorage-implements-interface.png]]
 
-[[images/full-architecture.png]]
+[[images/complete-architecture.png]]
