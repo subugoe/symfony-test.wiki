@@ -12,7 +12,7 @@ The same is true for the data access layer. This layer should be as "thin" as po
 
 Note that the presentation layer is here the "decision maker". Symfony is the bootstrapping process and it sets the implementation of the data access into a global variable. This has a couple of advantages. First, the data access layer becomes replaceable. Here, we use a Solr implementation, but we can implement a MySQL, MongoDB, or whatever class, and easily choose that one from the presentation. Second, it makes unit testing possible, as we will see later.
 
-To see this first part of the architecture in action, take a look a the files:
+To see this first part of the architecture in action, take a look at the files:
 
 * lemma.html.twig, LemmaController.php: No if-statements.
 
