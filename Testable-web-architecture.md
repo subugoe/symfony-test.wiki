@@ -1,8 +1,12 @@
 This project can be seen as a proposal for a web architecture that can be tested easily. The main functionality can be isolated and tested with a unit testing tool. This is hard to achieve when you use a web framework and follow the implementation instructions given by the people who made that framework. The proposed architecture contains models, views, and controllers. However, it is not a classic MVC architecture, but is rather based on the principles described by "Uncle Bob" in his book "Clean Architecture".
 
-
+The following pictures explain step-by-step the architecture that is implemented in this project. The web framework Symfony and the programming language PHP are used. However, the usage is only exemplary, i. e., the same architecture can be built with every other language and framework.
 
 [[images/presentation-and-dataaccess.png]]
+
+In the above picture, you can see the two "dumb" layers. The presentation layer contains views (defined in HTML and CSS), but also the whole Symfony framework with its controllers, templates, and other things. Ideally, this layer should not contain any complex logic, which means as few if-statements as possible. The reason is that the code in this layer will not be unit-tested, because the framework does not allow clean isolation of code. For example, you cannot test a Symfony controller by itself, because it derives from a special class that must be initialized by the framework. So, if there are no if-statements, then in theory only one functional test (involving several layers) will cover all the corresponding code in the presentation layer. 
+
+The same is true for the data access layer.
 
 [[images/presentation-calls-businesslogic.png]]
 
