@@ -4,9 +4,11 @@ The following pictures explain step-by-step the architecture that is implemented
 
 [[images/presentation-and-dataaccess.png]]
 
-In the above picture, you can see the two "dumb" layers. The presentation layer contains views (defined in HTML and CSS), but also the whole Symfony framework with its controllers, templates, and other things. Ideally, this layer should not contain any complex logic, which means as few if-statements as possible. The reason is that the code in this layer will not be unit-tested, because the framework does not allow clean isolation of code. For example, you cannot test a Symfony controller by itself, because it derives from a special class that must be initialized by the framework. So, if there are no if-statements, then in theory only one functional test (involving several layers) will cover all the corresponding code in the presentation layer. 
+In the above picture, you can see the two "dumb" layers. The presentation layer contains views (defined in HTML and CSS), but also the whole Symfony framework with its controllers, templates, and other things. Ideally, this layer should not contain any complex logic, which means as few if-statements as possible. The reason is that the code in this layer will not be unit-tested, because the framework does not allow clean isolation of code. For example, you cannot test a Symfony controller by itself, because it derives from a special class that must be initialized by the framework. So, if there are no if-statements, then in theory only one integration test (involving several layers) will cover all the corresponding code in the presentation layer. 
 
-The same is true for the data access layer.
+The same is true for the data access layer. This layer should be as "thin" as possible, that is, it should get the data and just return it unprocessed (e. g. as strings) to the higher layer.
+
+Note that the presentation layer is here the "decision maker". Symfony is the bootstrapping process and it sets the implementation of the data access into a global variable. This has a couple of advantages. First, the data access layer becomes replaceable. Here, we use a Solr implementation, but we can implement a MySQL, MongoDB, or whatever class, and easily choose that one from the presentation. Second, it makes unit testing possible, as we will see later.
 
 [[images/presentation-calls-businesslogic.png]]
 
