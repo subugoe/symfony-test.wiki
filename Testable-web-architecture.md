@@ -2,7 +2,7 @@ This project can be seen as a proposal for a web architecture that can be tested
 
 The following pictures explain step-by-step the architecture that is implemented in this project. The web framework Symfony and the programming language PHP are used. However, the usage is only exemplary, i. e., the same architecture can be built with every other language and framework.
 
-# Part 1
+## Part 1
 
 [[images/presentation-and-dataaccess.png]]
 
@@ -19,6 +19,8 @@ To see this first part of the architecture in action, take a look a the files:
 * SolrGateway.php: Uses Solarium, also no if-statements.
 
 * Kernel.php: Sets the global variable in configureCustomContext().
+
+## Part 2
 
 [[images/presentation-calls-businesslogic.png]]
 
