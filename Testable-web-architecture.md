@@ -27,7 +27,7 @@ To see this first part of the architecture in action, take a look at the files:
 The new thing here is the "Business logic" layer in the middle. This should be our actual program containing functionality like data validation, error handling, logging, data filtering, sorting, conversions, and so on.
 This functionality is derived from the use cases of the project. We can have several 'Usecase' classes which can be directly accessed by the presentation layer. This means that these classes form the public API of the business logic layer. All the classes here must not contain any knowledge of Symfony, nor of Solarium. Ideally, they are simple PHP classes without any dependencies to frameworks or the network. This way, they all can be unit tested in isolation. Also, the fact that the business logic has a clear API makes it possible for us to replace the complete presentation layer and replace it for example with a REST interface or even with a simple command-line tool.
 
-You can see a real-life example in the file ```LemmaUsecase.php```. Its public function ```constructItem()``` is the actual logic of our program. Note that the ```LemmaController``` class only knows about this function and just passes the results to the Twig view.
+You can see a real-life example in the file ```LemmaUsecase.php```. Its public function ```constructItem()``` is the actual logic of our program. Note that the ```LemmaController``` class only knows about this function and just passes its results to the Twig view.
 
 [[images/dataaccess-implements-interface.png]]
 
