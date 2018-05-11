@@ -38,7 +38,7 @@ Our business logic never uses the data access class directly, but rather always 
 
 The important thing to recognize here is that the two "dumb" layers have a dependency on the business logic, as indicated by the inward directions of the two arrows. In contrast, the business logic does not depend neither on the presentation, nor on the data access. This is crucial for the business logic to be unit testable, but as a side effect makes the whole architecture very flexible and decoupled.
 
-To understand how the access through the interface is implemented, take a look at the constructor of the class ```LemmaUsecase```. The class uses the global data access variable which was set at the start-up by the presentation layer. The interface itself is of the generic type ```BackendGateway```, so the business logic doesn't care if deals with a Solr implementation, a MySQL implementation, or a Mock object used in a test.
+To understand how the access through the interface is implemented, take a look at the constructor of the class ```LemmaUsecase```. The class uses the global data access variable which was set at the start-up by the presentation layer. The interface itself is of the generic type ```BackendGateway```, so the business logic doesn't care if it deals with a Solr implementation, a MySQL implementation, or a Mock object used in a test.
 
 ## Part 4
 
