@@ -18,7 +18,7 @@ To see this first part of the architecture in action, take a look at the files:
 
 * ```SolrGateway.php```: Uses Solarium, also no if-statements.
 
-* ```Kernel.php```: Sets the global variable in configureCustomContext().
+* ```Kernel.php```: Sets the global 'gateway' variable in configureCustomContext().
 
 ## Part 2
 
