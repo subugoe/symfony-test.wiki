@@ -24,6 +24,11 @@ To see this first part of the architecture in action, take a look at the files:
 
 [[images/presentation-calls-businesslogic.png]]
 
+The new thing here is the "Business logic" layer in the middle. This should be our actual program containing functionality like data validation, error handling, logging, data filtering, sorting, conversions, and so on.
+This functionality is derived from the use cases of the project. We can have several 'Usecase' classes which can be directly accessed by the presentation layer. This means that these classes form a public API of the business logic layer. All the classes here must not contain any knowledge of Symfony, nor of Solarium. Ideally, they are simple PHP classes without any dependencies to frameworks or the network. This way, they all can be unit tested in isolation.
+
+
+
 [[images/dataaccess-implements-interface.png]]
 
 [[images/complete-architecture.png]]
