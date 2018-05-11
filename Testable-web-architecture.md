@@ -29,6 +29,10 @@ This functionality is derived from the use cases of the project. We can have sev
 
 You can see a real-life example in the file ```LemmaUsecase.php```. Its public function ```constructItem()``` is the actual logic of our program. Note that the ```LemmaController``` class only knows about this function and just passes its results to the Twig view.
 
+## Part 3
+
 [[images/dataaccess-implements-interface.png]]
+
+## Part 4
 
 [[images/complete-architecture.png]]
