@@ -36,7 +36,9 @@ You can see a real-life example in the file ```LemmaUsecase.php```. Its public f
 The only difference in this image is the relationship between the data access layer and the business logic layer.
 Our business logic never uses the data access class directly, but rather always through an interface. This interface is part of the business logic layer. The data access class implements the interface.
 
-The important thing to recognize here is that the two "dumb" layers have a dependency on the business logic, as indicated by the inward directions of the two arrows. In contrast, the business logic does not depend neither on the presentation, nor on the data access. 
+The important thing to recognize here is that the two "dumb" layers have a dependency on the business logic, as indicated by the inward directions of the two arrows. In contrast, the business logic does not depend neither on the presentation, nor on the data access.
+
+To understand how the access through the interface is implemented, take a look at the constructor of the class ```LemmaUsecase```. The class uses the global data access variable which was set at the start up by the presentation layer. The interface itself is of the generic type ```BackendGateway```.
 
 ## Part 4
 
