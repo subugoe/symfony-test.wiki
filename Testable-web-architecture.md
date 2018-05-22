@@ -43,3 +43,8 @@ To understand how the access through the interface is implemented, take a look a
 ## Part 4
 
 [[images/complete-architecture.png]]
+
+The last piece of the architecture are the data structures that are passed between the three layers. Again, we don't want to have external dependencies going out from the business logic layer, so those data structures are defined in that layer.
+
+The data access layer produces 'model' objects and passes them to the business logic. These objects contain all the unprocessed data returned from Solr. We don't want to use Solarium-specific objects here, because we want to keep the data access layer generic and the business logic layer unit-testable. The business logic then validates and processes these objects and creates another kind of objects, 'view model' objects. These contain processed data that is specifically adapted and ready-to-use for the presentation layer. Ideally, the presentation doesn't have to do anything but to show the data "as-is".
+
