@@ -55,3 +55,8 @@ In the project, you can see concrete examples of model classes in ```Item.php```
 [[images/command-line.png]]
 
 As stated above, it is very easy to replace the complete presentation layer. The example in this project is a command-line tool. Take a look at the file ```LemmaGetter.php```. Just like the Symfony-based presentation, it sets the Solr data access as a global variable and uses the API of the business logic. The two other layers act in exactly the same way and don't have to be changed at all.
+
+## Unit testing
+
+[[images/unit-testing.png]]
+
