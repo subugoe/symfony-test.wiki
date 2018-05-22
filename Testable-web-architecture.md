@@ -63,3 +63,7 @@ As stated above, it is very easy to replace the complete presentation layer. The
 With this flexible architecture in place, we now can isolate the business logic by replacing both the presentation layer and the data access layer inside of a test class. The unit test now takes the role of the presentation and sets a mock object instead of the Solr access. The mock object only returns prepared values, i. e. doesn't use any connections to Solr.
 
 As an example, you can look at the file ```LemmaUsecaseTest.php```. The most complicated part is the creation of a mock object with the help of the class ```MockCreator```, which also sets the mock as a global variable. The rest is just calling the business logic and inspect the returns or expect exceptions.
+
+## Integration testing
+
+[[images/integration-testing.png]]
