@@ -66,6 +66,6 @@ As an example, you can look at the file ```LemmaUsecaseTest.php```. The most com
 
 ## Integration testing
 
-[[images/integration-testing2.png]]
+[[images/integration-testing.png]]
 
 ...
