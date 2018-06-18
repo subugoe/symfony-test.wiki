@@ -38,7 +38,7 @@ Our business logic never uses the data access class directly, but rather always 
 
 The important thing to recognize here is that the two "dumb" layers have a dependency on the business logic, as indicated by the inward directions of the two arrows. In contrast, the business logic does not depend neither on the presentation, nor on the data access. This is crucial for the business logic to be unit testable, but as a side effect makes the whole architecture very flexible and decoupled.
 
-To understand how the access through the interface is implemented, take a look at the constructor of the class ```LemmaUsecase```. The class uses the global data access variable which was set at the start-up by the presentation layer. The interface itself is of the generic type ```BackendGateway```, so the business logic doesn't care if it deals with a Solr implementation, a MySQL implementation, or a Mock object used in a test.
+To understand how the access through the interface is implemented, take a look at the constructor of the class [```LemmaUsecase```](https://github.com/subugoe/symfony-test/blob/master/src/BusinessLogic/Usecase/LemmaUsecase.php). The class uses the global data access variable which was set at the start-up by the presentation layer. The interface itself is of the generic type [```BackendGateway```](https://github.com/subugoe/symfony-test/blob/master/src/BusinessLogic/Gateway/BackendGateway.php), so the business logic doesn't care if it deals with a Solr implementation, a MySQL implementation, or a Mock object used in a test.
 
 ## Part 4
 
@@ -48,13 +48,13 @@ The last piece of the architecture are the data structures that are passed betwe
 
 The data access layer produces 'model' objects and passes them to the business logic. These objects contain all the unprocessed data returned from Solr. We don't want to use Solarium-specific objects here, because we want to keep the data access layer generic and the business logic layer unit-testable. The business logic then validates and processes these objects and creates another kind of objects, 'view model' objects. These contain processed data that is specifically adapted and ready-to-use for the presentation layer. Ideally, the presentation doesn't have to do anything but to show the data "as-is".
 
-In the project, you can see concrete examples of model classes in ```Item.php``` and ```Reference.php```. These are simple data structures containing only public properties that correspond to Solr fields. The business logic needs several of them to produce one view model object (```ViewItem.php```). The business logic also adds some 'visibility' properties that can be used by the presentation to show or hide the actual element (e. g. by setting ```class="visible"``` or ```class="invisible"```). Again, this way the presentation doesn't have to use any if-statements.
+In the project, you can see concrete examples of model classes in [```Item.php```](https://github.com/subugoe/symfony-test/blob/master/src/BusinessLogic/Model/Item.php) and [```Reference.php```](https://github.com/subugoe/symfony-test/blob/master/src/BusinessLogic/Model/Reference.php). These are simple data structures containing only public properties that correspond to Solr fields. The business logic needs several of them to produce one view model object ([```ViewItem.php```](https://github.com/subugoe/symfony-test/blob/master/src/BusinessLogic/ViewModel/ViewItem.php)). The business logic also adds some 'visibility' properties that can be used by the presentation to show or hide the actual element (e. g. by setting ```class="visible"``` or ```class="invisible"```). Again, this way the presentation doesn't have to use any if-statements.
 
 ## Replacing the presentation
 
 [[images/command-line.png]]
 
-As stated above, it is very easy to replace the complete presentation layer. The example in this project is a command-line tool. Take a look at the file ```LemmaGetter.php```. Just like the Symfony-based presentation, it sets the Solr data access as a global variable and uses the API of the business logic. The two other layers act in exactly the same way and don't have to be changed at all.
+As stated above, it is very easy to replace the complete presentation layer. The example in this project is a command-line tool. Take a look at the file [```LemmaGetter.php```](https://github.com/subugoe/symfony-test/blob/master/src/Command/LemmaGetter.php). Just like the Symfony-based presentation, it sets the Solr data access as a global variable and uses the API of the business logic. The two other layers act in exactly the same way and don't have to be changed at all.
 
 ## Unit testing
 
