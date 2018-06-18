@@ -14,7 +14,7 @@ Note that the presentation layer is here the "decision maker". Symfony is the bo
 
 To see this first part of the architecture in action, take a look at the files:
 
-* ```lemma.html.twig```, ```LemmaController.php```: No if-statements.
+* [```lemma.html.twig```](https://github.com/subugoe/symfony-test/blob/master/templates/article/lemma.html.twig), ```LemmaController.php```: No if-statements.
 
 * ```SolrGateway.php```: Uses Solarium, also no if-statements.
 
