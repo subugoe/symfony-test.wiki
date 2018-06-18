@@ -14,11 +14,11 @@ Note that the presentation layer is here the "decision maker". Symfony is the bo
 
 To see this first part of the architecture in action, take a look at the files:
 
-* [```lemma.html.twig```](https://github.com/subugoe/symfony-test/blob/master/templates/article/lemma.html.twig), ```LemmaController.php```: No if-statements.
+* [```lemma.html.twig```](https://github.com/subugoe/symfony-test/blob/master/templates/article/lemma.html.twig), [```LemmaController.php```](https://github.com/subugoe/symfony-test/blob/master/src/Controller/LemmaController.php): No if-statements.
 
-* ```SolrGateway.php```: Uses Solarium, also no if-statements.
+* [```SolrGateway.php```](https://github.com/subugoe/symfony-test/blob/master/src/DataAccess/Gateway/SolrGateway.php): Uses Solarium, also no if-statements.
 
-* ```Kernel.php```: Sets the global 'gateway' variable in configureCustomContext().
+* [```Kernel.php```](https://github.com/subugoe/symfony-test/blob/master/src/Kernel.php#L39): Sets the global 'gateway' variable in configureCustomContext().
 
 ## Part 2
 
@@ -27,7 +27,7 @@ To see this first part of the architecture in action, take a look at the files:
 The new thing here is the "Business logic" layer in the middle. This should be our actual program containing functionality like data validation, error handling, logging, data filtering, sorting, conversions, and so on.
 This functionality is derived from the use cases of the project. We can have several 'Usecase' classes which can be directly accessed by the presentation layer. This means that these classes form the public API of the business logic layer. All the classes here must not contain any knowledge of Symfony, nor of Solarium. Ideally, they are simple PHP classes without any dependencies to frameworks or the network. This way, they all can be unit tested in isolation. Also, the fact that the business logic has a clear API makes it possible for us to switch the complete presentation layer and replace it for example with a REST interface or even with a simple command-line tool.
 
-You can see a real-life example in the file ```LemmaUsecase.php```. Its public function ```constructItem()``` is the actual logic of our program. Note that the ```LemmaController``` class only knows about this function and just passes its results to the Twig view.
+You can see a real-life example in the file [```LemmaUsecase.php```](https://github.com/subugoe/symfony-test/blob/master/src/BusinessLogic/Usecase/LemmaUsecase.php). Its public function ```constructItem()``` is the actual logic of our program. Note that the [```LemmaController```](https://github.com/subugoe/symfony-test/blob/master/src/Controller/LemmaController.php) class only knows about this function and just passes its results to the Twig view.
 
 ## Part 3
 
